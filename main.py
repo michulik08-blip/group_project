@@ -158,7 +158,7 @@ class Game:
     def bg_music(self):
         pygame.mixer.init()
         pygame.mixer.music.load("music/background.mp3")
-        pygame.mixer.music.set_volume(0.5)
+        pygame.mixer.music.set_volume(0.05)
         pygame.mixer.music.play(-1)
 
     def quit_game(self):

@@ -14,25 +14,28 @@ class Obstacle:
             self.height = 300
             self.color = COLOR_TRAIN
             self.rect = pygame.Rect(0, -self.height, self.hitbox_width, self.height)
+            self.y = float(self.rect.y)
             self.sprite = load_sprite("textures/train.png", (320, 320), self.color)
             
         elif obs_type == "barrier_low":
             self.height = 35
             self.color = COLOR_BARRIER
             self.rect = pygame.Rect(0, -self.height, self.hitbox_width, self.height)
- 
+            self.y = float(self.rect.y)
             self.sprite = load_sprite("textures/barrier_low.png", (200, 125), self.color)
             
         else:
             self.height = 45
             self.color = (180, 70, 220)
             self.rect = pygame.Rect(0, -self.height - 35, self.hitbox_width, self.height)
-            self.sprite = load_sprite("textures/barrier_high.png", (200, 140), self.color)
+            self.y = float(self.rect.y)
+            self.sprite = load_sprite("textures/barrier_high.png", (180, 140), self.color)
 
         self.rect.centerx = LANES_X[self.lane]
 
     def update(self, speed: float):
-        self.rect.y += int(speed)
+        self.y += speed
+        self.rect.y = round(self.y)
 
     def is_offscreen(self) -> bool:
         return self.rect.top > SCREEN_HEIGHT
@@ -50,13 +53,14 @@ class Coin:
         self.lane = lane
         self.radius = 16 
         self.rect = pygame.Rect(0, -30 - y_offset, self.radius * 2, self.radius * 2)
+        self.y = float(self.rect.y)
         self.rect.centerx = LANES_X[self.lane]
         
-
         self.sprite = load_sprite("textures/coin.png", (50, 50), (255, 215, 0))
 
     def update(self, speed: float):
-        self.rect.y += int(speed)
+        self.y += speed
+        self.rect.y = round(self.y)
 
     def is_offscreen(self) -> bool:
         return self.rect.top > SCREEN_HEIGHT

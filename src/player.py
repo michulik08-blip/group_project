@@ -51,7 +51,7 @@ class Player:
 
         if self.is_jumping:
             self.rect.y += self.vel_y
-            self.vel_y += 0.8  # Гравитация
+            self.vel_y += 0.8 
             if self.rect.bottom >= self.ground_y:
                 self.rect.bottom = self.ground_y
                 self.is_jumping = False
